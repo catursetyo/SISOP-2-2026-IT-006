@@ -8,9 +8,9 @@
 #include <sys/types.h>
 #include <fcntl.h>
 
-#define WORK_LOG    "work.log"
-#define CONTRACT    "contract.txt"
-#define INTERVAL    5
+#define WORK_LOG "work.log"
+#define CONTRACT "contract.txt"
+#define INTERVAL 5
 
 // flag buat ngecek daemon masih jalan apa engga
 static volatile sig_atomic_t running = 1;
@@ -19,15 +19,13 @@ static volatile sig_atomic_t running = 1;
 static char created_at[64] = "";
 
 // helper
-static void get_timestamp(char *buf, size_t len)
-{
+static void get_timestamp(char *buf, size_t len) {
     time_t sekarang = time(NULL);
     struct tm *t = localtime(&sekarang);
     strftime(buf, len, "%Y-%m-%d %H:%M:%S", t);
 }
 
-static void tulis_log(const char *msg)
-{
+static void tulis_log(const char *msg) {
     FILE *f = fopen(WORK_LOG, "a");
     if (!f) return;
     fprintf(f, "%s\n", msg);
@@ -36,16 +34,14 @@ static void tulis_log(const char *msg)
 }
 
 // milih status secara acak dari tiga pilihan
-static const char *ran_stat(void)
-{
+static const char *ran_stat(void) {
     static const char *daftar_status[] = {"awake", "drifting", "numbness"};
     return daftar_status[rand() % 3];
 }
 
 // nulis contract.txt pake timestamp yang udah ditentuin
 // baris kedua bisa "created at" atau "restored at" tergantung label yang dikasih
-static void contract_pke_ts(const char *label, const char *ts)
-{
+static void contract_pke_ts(const char *label, const char *ts) {
     FILE *f = fopen(CONTRACT, "w");
     if (!f) return;
     fprintf(f, "\"A promise to keep going, even when unseen.\"\n\n");
@@ -55,8 +51,7 @@ static void contract_pke_ts(const char *label, const char *ts)
 }
 
 // baca isi contract.txt, hasilnya harus difree sama caller
-static char *baca_contract(void)
-{
+static char *baca_contract(void) {
     FILE *f = fopen(CONTRACT, "r");
     if (!f) return NULL;
     fseek(f, 0, SEEK_END);
@@ -72,22 +67,19 @@ static char *baca_contract(void)
 }
 
 // bikin string isi canonical buat dibandingin sama isi file yang sekarang
-static void isi_canonical(char *buf, size_t len, const char *label, const char *ts)
-{
+static void isi_canonical(char *buf, size_t len, const char *label, const char *ts) {
     snprintf(buf, len,
              "\"A promise to keep going, even when unseen.\"\n\n"
              "%s: %s\n", label, ts);
 }
 
 // kalo dapet sinyal SIGTERM/SIGINT, set flag biar loop berhenti
-static void handle_signal(int sig)
-{
+static void handle_signal(int sig) {
     (void)sig;
     running = 0;
 }
 
-static void daemonize(void)
-{
+static void daemonize(void) {
     pid_t pid = fork();
     if (pid < 0) { perror("fork"); exit(EXIT_FAILURE); }
     if (pid > 0) exit(EXIT_SUCCESS);   // parent keluar, child lanjut
@@ -109,8 +101,7 @@ static void daemonize(void)
     }
 }
 
-int main(void)
-{
+int main() {
     srand((unsigned)time(NULL));
 
     // daftarin signal handler sebelum daemonize
