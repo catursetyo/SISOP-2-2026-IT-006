@@ -31,7 +31,7 @@
 
 ## Pembahasan Soal
 
-## Soal 1: Kasir Muthu
+## Soal 1: Kasbon Warga Kampung Durian Runtuh
 
 Pada soal ini, diminta untuk membuat program C bernama `kasir_muthu.c` yang mengelola buku hutang kedai Muthu menggunakan **fork-exec** untuk menjalankan perintah sistem. Program melakukan beberapa operasi secara berurutan: membuat directory `brankas_kedai`, menyalin `buku_hutang.csv` ke dalamnya, memfilter data pelanggan berstatus `Belum Lunas` ke `daftar_penunggak.txt`, lalu mengompres semuanya ke dalam `rahasia_muthu.zip`.
 
@@ -126,7 +126,7 @@ Terdapat **9 pelanggan** yang belum melunasi hutangnya.
 
 ---
 
-## Soal 2: Contract Daemon
+## Soal 2: The world never stops, even when you feel tired
 
 Pada soal ini, diminta untuk membuat program C bernama `contract_daemon.c` yang berjalan sebagai **daemon process** untuk menjaga integritas file `contract.txt`. Daemon menulis status kerja ke `work.log` setiap 5 detik, dan secara aktif memantau apakah `contract.txt` dihapus atau dimodifikasi, lalu file akan dipulihkan ke kondisi semula.
 
@@ -223,7 +223,7 @@ restored at: 2026-04-08 09:39:11
 
 ---
 
-## Soal 3: Angel — Daemon dengan Enkripsi Base64
+## Soal 3: One letter for destiny
 
 Pada soal ini, diminta untuk membuat program C bernama `angel.c` yang berjalan sebagai daemon dengan nama proses `maya`. Daemon secara berkala memilih kalimat acak, menulisnya ke `LoveLetter.txt` (fitur `secret`), lalu mengenkripsi isinya ke format Base64 (fitur `surprise`). Program juga memiliki mode `decrypt` untuk mendekripsi isi file, dan mode `kill` untuk menghentikan daemon.
 
